@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Artistic Unity · digital marketing services</title>
+  <!-- Font Awesome (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0b1a2b;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* header / nav */
+    .navbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* nav-links removed — no Services, Work, Insights, Connect */
+    .nav-links {
+      display: none;
+    }
+
+    .btn-outline {
+      border: 1px solid #2563eb;
+      background: transparent;
+      padding: 0.5rem 1.5rem;
+      border-radius: 40px;
+      font-weight: 600;
+      color: #2563eb;
+      cursor: default;
+      transition: 0.15s;
+    }
+
+    .btn-outline i {
+      margin-right: 0.4rem;
+    }
+
+    /* hero */
+    .hero {
+      padding: 4rem 0 3rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      max-width: 800px;
+      margin: 0 auto 1.2rem;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(145deg, #2563eb, #8b5cf6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #475569;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem 1.2rem;
+    }
+
+    .pill {
+      background: white;
+      padding: 0.4rem 1.4rem;
+      border-radius: 60px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+      border: 1px solid #e2e8f0;
+      color: #1e293b;
+    }
+
+    .pill i {
+      color: #2563eb;
+      margin-right: 6px;
+    }
+
+    /* section title */
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 3rem 0 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-title i {
+      color: #2563eb;
+      font-size: 2rem;
+    }
+
+    .section-sub {
+      color: #475569;
+      margin-bottom: 2.5rem;
+      font-size: 1.1rem;
+      border-left: 4px solid #2563eb;
+      padding-left: 1.2rem;
+    }
+
+    /* service grid */
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0 3rem;
+    }
+
+    .service-card {
+      background: white;
+      border-radius: 28px;
+      padding: 1.8rem 1.8rem 2rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+      transition: 0.2s ease;
+      border: 1px solid #f1f5f9;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: #b9d0fd;
+      box-shadow: 0 16px 32px rgba(37, 99, 235, 0.08);
+    }
+
+    .card-icon {
+      font-size: 2.4rem;
+      color: #2563eb;
+      margin-bottom: 0.8rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.5rem;
+    }
+
+    .service-card p {
+      color: #475569;
+      font-size: 0.95rem;
+      flex: 1;
+      margin-bottom: 1.2rem;
+    }
+
+    .service-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: #eef2ff;
+      color: #2563eb;
+      padding: 0.2rem 1rem;
+      border-radius: 30px;
+      align-self: flex-start;
+      margin-top: 0.25rem;
+    }
+
+    .service-tag i {
+      margin-right: 4px;
+      font-size: 0.65rem;
+    }
+
+    /* highlight grid */
+    .highlight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.8rem;
+      background: #ffffffd6;
+      backdrop-filter: blur(2px);
+      padding: 2.5rem 2rem;
+      border-radius: 48px;
+      margin: 2.5rem 0;
+      border: 1px solid #e9edf4;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.02);
+    }
+
+    .highlight-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .highlight-item i {
+      font-size: 2rem;
+      color: #2563eb;
+      width: 2.4rem;
+      text-align: center;
+    }
+
+    .highlight-item span {
+      font-weight: 500;
+      color: #0b1a2b;
+    }
+
+    .highlight-item small {
+      display: block;
+      color: #64748b;
+      font-weight: 400;
+      font-size: 0.85rem;
+    }
+
+    /* minimal services wrapper */
+    .minimal-services-wrapper {
+      background: transparent;
+      margin: 3rem 0 2.5rem;
+      padding: 1.8rem 0 0.8rem;
+      border-top: 1px solid #e9edf4;
+    }
+
+    .minimal-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1.5px solid #e2e8f0;
+    }
+
+    .minimal-header h4 {
+      font-size: 1.5rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: #0a1a2b;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .minimal-header h4 i {
+      color: #2563eb;
+      font-size: 1.2rem;
+      opacity: 0.7;
+    }
+
+    .minimal-header .minibadge {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748b;
+      background: #edf2f7;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      font-weight: 500;
+    }
+
+    .minimal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 0.6rem 1.2rem;
+    }
+
+    .minimal-item {
+      background: transparent;
+      padding: 0.5rem 0.2rem 0.5rem 0;
+      border-bottom: 1px solid #eef2f6;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      transition: 0.15s ease;
+      color: #1e293b;
+    }
+
+    .minimal-item:hover {
+      border-bottom-color: #2563eb;
+      color: #0b1f3b;
+      padding-left: 0.2rem;
+    }
+
+    .minimal-item i {
+      font-size: 0.75rem;
+      color: #2563eb;
+      width: 1.4rem;
+      text-align: center;
+      opacity: 0.6;
+      transition: 0.15s;
+    }
+
+    .minimal-item:hover i {
+      opacity: 1;
+      transform: scale(1.05);
+    }
+
+    .minimal-item .svc-name {
+      font-weight: 450;
+      font-size: 0.88rem;
+      letter-spacing: -0.01em;
+      color: #0f263a;
+    }
+
+    .minimal-item .svc-detail {
+      font-size: 0.68rem;
+      color: #6b7a8f;
+      margin-left: 0.2rem;
+      font-weight: 380;
+      letter-spacing: 0.01em;
+    }
+
+    .minimal-item .svc-detail::before {
+      content: "· ";
+      color: #94a3b8;
+    }
+
+    .accent-divider {
+      margin: 1.8rem 0 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      color: #94a3b8;
+      font-size: 0.6rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.5;
+    }
+
+    .accent-divider span {
+      background: #e9edf4;
+      height: 1px;
+      flex: 1;
+    }
+
+    .accent-divider i {
+      color: #2563eb;
+      font-size: 0.6rem;
+      opacity: 0.4;
+    }
+
+    .footer-note-mini {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.8rem;
+      font-size: 0.6rem;
+      color: #94a3b8;
+      letter-spacing: 0.04em;
+      opacity: 0.6;
+      margin-top: 0.2rem;
+    }
+
+    .footer-note-mini i {
+      color: #2563eb;
+    }
+
+    .footer-note {
+      text-align: center;
+      padding: 2rem 0 1.5rem;
+      border-top: 1px solid #e2e8f0;
+      margin-top: 1.5rem;
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+
+    .footer-note i {
+      color: #2563eb;
+      margin: 0 0.2rem;
+    }
+
+    /* ===== MODAL ===== */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.35);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: white;
+      max-width: 480px;
+      width: 90%;
+      padding: 2rem 2rem 2.2rem;
+      border-radius: 40px;
+      box-shadow: 0 40px 70px rgba(0,0,0,0.2);
+      animation: fadeUp 0.25s ease;
+      position: relative;
+    }
+
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: scale(0.94) translateY(12px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem; right: 1.4rem;
+      font-size: 1.6rem;
+      color: #94a3b8;
+      cursor: pointer;
+      transition: 0.15s;
+      background: none;
+      border: none;
+    }
+    .modal-close:hover { color: #1e293b; transform: rotate(90deg); }
+
+    .modal-box h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+    .modal-box h2 i {
+      color: #2563eb;
+    }
+    .modal-sub {
+      color: #475569;
+      border-bottom: 1px solid #eef2f6;
+      padding-bottom: 0.8rem;
+      margin-bottom: 1.2rem;
+    }
+    .modal-list {
+      list-style: none;
+      padding: 0;
+    }
+    .modal-list li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-weight: 450;
+    }
+    .modal-list li i {
+      color: #2563eb;
+      width: 1.4rem;
+      font-size: 0.8rem;
+      opacity: 0.7;
+    }
+
+    @media (max-width: 700px) {
+      .navbar {
+        flex-direction: column;
+        gap: 1.2rem;
+        align-items: flex-start;
+      }
+      .hero h1 {
+        font-size: 2.4rem;
+      }
+      .section-title {
+        font-size: 1.8rem;
+      }
+      .minimal-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.3rem 0.8rem;
+      }
+      .minimal-item {
+        padding: 0.4rem 0;
+      }
+      .minimal-item .svc-detail {
+        display: inline;
+        font-size: 0.62rem;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .minimal-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- header -->
+    <header class="navbar">
+      <div class="logo"><i class="fas fa-bolt" style="margin-right: 6px; background: none; -webkit-text-fill-color: #2563eb;"></i> The Artistic Unity</div>
+      <!-- nav-links removed: Services, Work, Insights, Connect are gone -->
+    </header>
+
+    <!-- hero -->
+    <section class="hero">
+      <h1>Full‑stack <span>digital marketing</span> <br />services, one hub.</h1>
+      <p>From SEO to social, content to conversion — we cover every channel and every stage of the customer journey.</p>
+      <div class="pill-group">
+        <span class="pill"><i class="fas fa-check-circle"></i> 360° strategy</span>
+        <span class="pill"><i class="fas fa-chart-line"></i> data‑driven</span>
+        <span class="pill"><i class="fas fa-rocket"></i> growth focused</span>
+        <span class="pill"><i class="fas fa-globe"></i> global reach</span>
+      </div>
+    </section>
+
+    <!-- core services -->
+    <div>
+      <div class="section-title">
+        <i class="fas fa-cubes"></i> Core digital services
+      </div>
+      <div class="section-sub">
+        Every service you need — search, social, content, analytics, and beyond.
+      </div>
+    </div>
+
+    <!-- service grid with data attributes for popup -->
+    <div class="service-grid">
+      <div class="service-card" data-service="seo">
+        <div class="card-icon"><i class="fas fa-search"></i></div>
+        <h3>Search Engine Optimization</h3>
+        <p>On‑page, off‑page, technical SEO, local SEO, e‑commerce SEO, and authority building.</p>
+        <span class="service-tag"><i class="fas fa-tag"></i> organic growth</span>
+      </div>
+      <div class="service-card" data-service="ppc">
+        <div class="card-icon"><i class="fas fa-ad"></i></div>
+        <h3>Paid Media & PPC</h3>
+        <p>Google Ads, Bing, social ads, retargeting, display, shopping, and programmatic.</p>
+        <span class="service-tag"><i class="fas fa-tag"></i> ROAS driven</span>
+      </div>
+      <div class="service-card" data-service="social">
+        <div class="card-icon"><i class="fas fa-share-alt"></i></div>
+        <h3>Social Media Marketing</h3>
+        <p>Organic & paid social, community management, influencer campaigns, and social listening.</p>
+        <span class="service-tag"><i class="fas fa-tag"></i> engagement</span>
+      </div>
+      <div class="service-card" data-service="content">
+        <div class="card-icon"><i class="fas fa-pen-fancy"></i></div>
+        <h3>Content Marketing</h3>
+        <p>Blogs, whitepapers, video scripts, infographics, email newsletters, and copywriting.</p>
+        <span class="service-tag"><i class="fas fa-tag"></i> storytelling</span>
+      </div>
+      <div class="service-card" data-service="email">
+        <div class="card-icon"><i class="fas fa-envelope-open-text"></i></div>
+        <h3>Email & CRM</h3>
+        <p>Automated flows, drip campaigns, segmentation, A/B testing, and lifecycle marketing.</p>
+        <span class="service-tag"><i class="fas fa-tag"></i> retention</span>
+      </div>
+      <div class="service-card" data-service="analytics">
+        <div class="card-icon"><i class="fas fa-chart-pie"></i></div>
+        <h3>Analytics & CRO</h3>
+        <p>Conversion rate optimization, A/B testing, funnel analysis, heatmaps, and reporting.</p>
+        <span class="service-tag"><i class="fas fa-tag"></i> data science</span>
+      </div>
+    </div>
+
+    <!-- highlight grid -->
+    <div class="highlight-grid">
+      <div class="highlight-item"><i class="fas fa-code"></i> <span>Web & landing pages <small>UX/UI, CRO</small></span></div>
+      <div class="highlight-item"><i class="fas fa-video"></i> <span>Video marketing <small>YouTube, shorts, ads</small></span></div>
+      <div class="highlight-item"><i class="fas fa-podcast"></i> <span>Podcast & audio <small>spotify, branded</small></span></div>
+      <div class="highlight-item"><i class="fas fa-store"></i> <span>E‑commerce <small>Amazon, Shopify, marketplaces</small></span></div>
+      <div class="highlight-item"><i class="fas fa-mobile-alt"></i> <span>App store optimization <small>ASO</small></span></div>
+      <div class="highlight-item"><i class="fas fa-bullhorn"></i> <span>PR & brand awareness <small>digital PR</small></span></div>
+    </div>
+
+    <!-- minimal services (static) -->
+    <div class="minimal-services-wrapper">
+      <div class="minimal-header">
+        <h4><i class="fas fa-circle" style="font-size: 0.45rem; color: #2563eb; opacity: 0.5;"></i> every service · detailed</h4>
+        <span class="minibadge"><i class="far fa-compass" style="margin-right: 5px;"></i> full spectrum</span>
+      </div>
+      <div class="minimal-grid">
+        <div class="minimal-item"><i class="fas fa-search"></i><span class="svc-name">SEO</span><span class="svc-detail">technical, content, local, voice</span></div>
+        <div class="minimal-item"><i class="fas fa-dollar-sign"></i><span class="svc-name">PPC</span><span class="svc-detail">Google, Bing, Yahoo</span></div>
+        <div class="minimal-item"><i class="fas fa-share-alt"></i><span class="svc-name">Social media</span><span class="svc-detail">organic & paid (FB, IG, LI, TT, X)</span></div>
+        <div class="minimal-item"><i class="fas fa-pen-fancy"></i><span class="svc-name">Content creation</span><span class="svc-detail">blogs, video, e‑books</span></div>
+        <div class="minimal-item"><i class="fas fa-envelope"></i><span class="svc-name">Email marketing</span><span class="svc-detail">newsletters, automation</span></div>
+        <div class="minimal-item"><i class="fas fa-chart-line"></i><span class="svc-name">Conversion rate opt.</span><span class="svc-detail">landing pages, A/B</span></div>
+        <div class="minimal-item"><i class="fas fa-chart-pie"></i><span class="svc-name">Analytics</span><span class="svc-detail">GA4, Looker, custom</span></div>
+        <div class="minimal-item"><i class="fas fa-user-plus"></i><span class="svc-name">Influencer marketing</span><span class="svc-detail">discovery & management</span></div>
+        <div class="minimal-item"><i class="fas fa-handshake"></i><span class="svc-name">Affiliate marketing</span><span class="svc-detail">partnerships, tracking</span></div>
+        <div class="minimal-item"><i class="fas fa-bullseye"></i><span class="svc-name">Programmatic</span><span class="svc-detail">DSP, display</span></div>
+        <div class="minimal-item"><i class="fas fa-redo-alt"></i><span class="svc-name">Remarketing</span><span class="svc-detail">web & social</span></div>
+        <div class="minimal-item"><i class="fas fa-map-marker-alt"></i><span class="svc-name">Local marketing</span><span class="svc-detail">Google My Business, maps</span></div>
+        <div class="minimal-item"><i class="fas fa-star"></i><span class="svc-name">Reputation mgmt.</span><span class="svc-detail">reviews, brand</span></div>
+        <div class="minimal-item"><i class="fas fa-robot"></i><span class="svc-name">Marketing automation</span><span class="svc-detail">HubSpot, Pardot</span></div>
+        <div class="minimal-item"><i class="fas fa-route"></i><span class="svc-name">Journey mapping</span><span class="svc-detail">touchpoints</span></div>
+        <div class="minimal-item"><i class="fas fa-binoculars"></i><span class="svc-name">Competitor analysis</span><span class="svc-detail">intelligence, gap</span></div>
+        <div class="minimal-item"><i class="fas fa-building"></i><span class="svc-name">ABM</span><span class="svc-detail">account‑based B2B</span></div>
+        <div class="minimal-item"><i class="fas fa-microphone"></i><span class="svc-name">Voice search</span><span class="svc-detail">Alexa, optimization</span></div>
+        <div class="minimal-item"><i class="fas fa-puzzle-piece"></i><span class="svc-name">Interactive content</span><span class="svc-detail">quizzes, calculators</span></div>
+        <div class="minimal-item"><i class="fas fa-users"></i><span class="svc-name">Community building</span><span class="svc-detail">Discord, Reddit, groups</span></div>
+      </div>
+      <div class="accent-divider">
+        <i class="fas fa-asterisk" style="font-size: 0.4rem;"></i><span></span>
+        <i class="fas fa-circle" style="font-size: 0.3rem; opacity: 0.3;"></i><span></span>
+        <i class="fas fa-asterisk" style="font-size: 0.4rem;"></i>
+      </div>
+      <div class="footer-note-mini">
+        <span><i class="far fa-check-circle"></i> 20+ services</span><span>·</span>
+        <span><i class="far fa-dot-circle"></i> every channel</span>
+      </div>
+    </div>
+
+    <footer class="footer-note">
+      <i class="fas fa-bolt"></i> The Artistic Unity · all services covered · <i class="far fa-heart"></i> data & creativity
+    </footer>
+
+  </div> <!-- container -->
+
+  <!-- ===== MODAL ===== -->
+  <div class="modal-overlay" id="serviceModal">
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+      <h2 id="modalTitle"><i class="fas fa-cog"></i> Service</h2>
+      <div class="modal-sub" id="modalSub">Sub‑services</div>
+      <ul class="modal-list" id="modalList">
+        <li><i class="fas fa-check"></i> item</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // data: sub-services per core service
+      const serviceMap = {
+        seo: {
+          title: 'Search Engine Optimization',
+          icon: 'fa-search',
+          items: [
+            'On‑page SEO (meta, headings, content)',
+            'Off‑page SEO & link building',
+            'Technical SEO (crawl, schema, speed)',
+            'Local SEO & Google My Business',
+            'E‑commerce SEO (product, category)',
+            'Voice search & featured snippets'
+          ]
+        },
+        ppc: {
+          title: 'Paid Media & PPC',
+          icon: 'fa-ad',
+          items: [
+            'Google Ads (search, display, shopping)',
+            'Bing Ads & Yahoo',
+            'Social media ads (FB, IG, LI, TT)',
+            'Retargeting & remarketing',
+            'Programmatic display & DSP',
+            'Shopping & product feed optimization'
+          ]
+        },
+        social: {
+          title: 'Social Media Marketing',
+          icon: 'fa-share-alt',
+          items: [
+            'Organic social strategy & content',
+            'Paid social campaigns (FB, IG, LI, TT, X)',
+            'Community management & engagement',
+            'Influencer discovery & campaigns',
+            'Social listening & sentiment analysis',
+            'Platform-specific creative (stories, reels)'
+          ]
+        },
+        content: {
+          title: 'Content Marketing',
+          icon: 'fa-pen-fancy',
+          items: [
+            'Blog & article writing',
+            'Whitepapers & e‑books',
+            'Video script & production',
+            'Infographics & visual content',
+            'Email newsletters & copywriting',
+            'Content distribution & syndication'
+          ]
+        },
+        email: {
+          title: 'Email & CRM',
+          icon: 'fa-envelope-open-text',
+          items: [
+            'Email automation & drip campaigns',
+            'Segmentation & personalization',
+            'A/B testing & optimization',
+            'Lifecycle marketing (welcome, win‑back)',
+            'CRM integration (HubSpot, Salesforce)',
+            'Transactional & promotional emails'
+          ]
+        },
+        analytics: {
+          title: 'Analytics & CRO',
+          icon: 'fa-chart-pie',
+          items: [
+            'Conversion rate optimization (CRO)',
+            'A/B & multivariate testing',
+            'Funnel analysis & drop‑off',
+            'Heatmaps & session recording',
+            'Custom dashboards (GA4, Looker)',
+            'Data‑driven growth reporting'
+          ]
+        }
+      };
+
+      const modalOverlay = document.getElementById('serviceModal');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalSub = document.getElementById('modalSub');
+      const modalList = document.getElementById('modalList');
+      const modalClose = document.getElementById('modalClose');
+
+      function openModal(serviceKey) {
+        const data = serviceMap[serviceKey];
+        if (!data) return;
+
+        // set title with icon
+        modalTitle.innerHTML = `<i class="fas ${data.icon}"></i> ${data.title}`;
+        modalSub.textContent = `Sub‑services · ${data.items.length} offerings`;
+
+        // build list
+        modalList.innerHTML = '';
+        data.items.forEach(item => {
+          const li = document.createElement('li');
+          li.innerHTML = `<i class="fas fa-circle" style="font-size: 0.45rem;"></i> ${item}`;
+          modalList.appendChild(li);
+        });
+
+        modalOverlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        modalOverlay.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+
+      // attach click to all service cards
+      const cards = document.querySelectorAll('.service-card');
+      cards.forEach(card => {
+        card.addEventListener('click', function(e) {
+          const service = this.dataset.service;
+          if (service && serviceMap[service]) {
+            openModal(service);
+          }
+        });
+      });
+
+      // close on overlay click or close button
+      modalOverlay.addEventListener('click', function(e) {
+        if (e.target === this) closeModal();
+      });
+      modalClose.addEventListener('click', closeModal);
+
+      // escape key
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && modalOverlay.classList.contains('active')) {
+          closeModal();
+        }
+      });
+
+    })();
+  </script>
+
+</body>
+</html>
