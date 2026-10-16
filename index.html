@@ -26,6 +26,50 @@
       padding: 0 2rem;
     }
 
+    /* ===== FIXED BACK BUTTON — stays in place while scrolling ===== */
+    .back-btn {
+      position: fixed;              /* fixed to viewport */
+      top: 1.5rem;                  /* distance from top */
+      left: 1.5rem;                 /* distance from left */
+      z-index: 1000;                /* sits above everything */
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: #0b1a2b;          /* dark background for contrast */
+      color: #ffffff;                /* white text */
+      border: none;
+      border-radius: 60px;
+      padding: 0.7rem 1.8rem 0.7rem 1.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+      text-decoration: none;          /* for <a> tag usage */
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .back-btn i {
+      font-size: 1rem;
+      color: #ffffff;
+      transition: transform 0.15s ease;
+    }
+
+    .back-btn:hover {
+      background: #1e293b;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .back-btn:hover i {
+      transform: translateX(-3px);
+    }
+
+    .back-btn:active {
+      transform: scale(0.98);
+    }
+
     /* header / nav */
     .navbar {
       display: flex;
@@ -34,6 +78,7 @@
       align-items: center;
       padding: 1.5rem 0;
       border-bottom: 1px solid rgba(0,0,0,0.05);
+      padding-left: 8rem; /* push content right so fixed button doesn't overlap */
     }
 
     .logo {
@@ -46,7 +91,6 @@
       background-clip: text;
     }
 
-    /* nav-links removed — no Services, Work, Insights, Connect */
     .nav-links {
       display: none;
     }
@@ -68,7 +112,7 @@
 
     /* hero */
     .hero {
-      padding: 4rem 0 3rem;
+      padding: 3rem 0 3rem;
       text-align: center;
     }
 
@@ -486,6 +530,8 @@
         flex-direction: column;
         gap: 1.2rem;
         align-items: flex-start;
+        padding-left: 0;
+        padding-top: 4.5rem; /* make room for fixed button on mobile */
       }
       .hero h1 {
         font-size: 2.4rem;
@@ -504,6 +550,12 @@
         display: inline;
         font-size: 0.62rem;
       }
+      .back-btn {
+        font-size: 0.85rem;
+        padding: 0.55rem 1.3rem 0.55rem 1.1rem;
+        top: 1rem;
+        left: 1rem;
+      }
     }
 
     @media (max-width: 420px) {
@@ -514,12 +566,20 @@
   </style>
 </head>
 <body>
+
+  <!-- ===== FIXED BACK BUTTON ===== 
+       Replace the href below with your own website URL.
+       It stays fixed in the top-left corner while scrolling.
+  -->
+  <a href="https://your-website.com" class="back-btn" id="backButton">
+    <i class="fas fa-arrow-left"></i> Back
+  </a>
+
   <div class="container">
 
     <!-- header -->
     <header class="navbar">
       <div class="logo"><i class="fas fa-bolt" style="margin-right: 6px; background: none; -webkit-text-fill-color: #2563eb;"></i> The Artistic Unity</div>
-      <!-- nav-links removed: Services, Work, Insights, Connect are gone -->
     </header>
 
     <!-- hero -->
@@ -653,7 +713,6 @@
 
   <script>
     (function() {
-      // data: sub-services per core service
       const serviceMap = {
         seo: {
           title: 'Search Engine Optimization',
@@ -739,11 +798,9 @@
         const data = serviceMap[serviceKey];
         if (!data) return;
 
-        // set title with icon
         modalTitle.innerHTML = `<i class="fas ${data.icon}"></i> ${data.title}`;
         modalSub.textContent = `Sub‑services · ${data.items.length} offerings`;
 
-        // build list
         modalList.innerHTML = '';
         data.items.forEach(item => {
           const li = document.createElement('li');
@@ -760,7 +817,6 @@
         document.body.style.overflow = '';
       }
 
-      // attach click to all service cards
       const cards = document.querySelectorAll('.service-card');
       cards.forEach(card => {
         card.addEventListener('click', function(e) {
@@ -771,13 +827,11 @@
         });
       });
 
-      // close on overlay click or close button
       modalOverlay.addEventListener('click', function(e) {
         if (e.target === this) closeModal();
       });
       modalClose.addEventListener('click', closeModal);
 
-      // escape key
       document.addEventListener('keydown', function(e) {
         if (e.key === 'Escape' && modalOverlay.classList.contains('active')) {
           closeModal();
